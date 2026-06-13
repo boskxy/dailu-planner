@@ -1,0 +1,33 @@
+/* ============================================================
+   KINETIC DUSK — TYPOGRAPHY TOKENS
+   Single grotesque family (Inter). Hierarchy from size, weight
+   and color only — never from mixing typefaces.
+   ============================================================ */
+:root {
+  --font-ui: 'Inter', -apple-system, 'Segoe UI', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* ---- Sizes ---- */
+  --fs-metric-xl: 44px;  /* gauge %, hero numbers */
+  --fs-metric:    32px;  /* card key metrics */
+  --fs-prompt:    28px;  /* hero ghost input */
+  --fs-title:     17px;  /* card titles, metric units */
+  --fs-body:      14px;  /* default UI text */
+  --fs-caption:   12px;  /* sublabels, trend notes */
+  --fs-micro:     10px;  /* axis ticks, day letters, metadata */
+
+  /* ---- Weights ---- */
+  --fw-light:   300; /* @kind font */
+  --fw-regular: 400; /* @kind font */
+  --fw-medium:  500; /* @kind font */
+  --fw-semibold:600; /* @kind font */
+  --fw-bold:    700; /* @kind font */
+
+  /* ---- Line heights ---- */
+  --lh-tight:  1.1;   /* @kind font */
+  --lh-normal: 1.5;   /* @kind font */
+
+  /* ---- Tracking ---- */
+  --ls-tight: -0.02em; /* metrics */
+  --ls-wide:   0.04em; /* micro labels, uppercase */
+}

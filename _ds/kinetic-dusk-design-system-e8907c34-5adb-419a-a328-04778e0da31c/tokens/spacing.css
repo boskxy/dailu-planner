@@ -1,0 +1,21 @@
+/* ============================================================
+   KINETIC DUSK — SPACING & RADIUS TOKENS
+   8px grid with a 4px half-step. Radius nests downward:
+   card 24 -> tile 16 -> chip 12 -> pill.
+   ============================================================ */
+:root {
+  /* ---- Spacing (8px grid) ---- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+
+  /* ---- Radius ---- */
+  --r-card: 24px;
+  --r-tile: 16px;
+  --r-chip: 12px;
+  --r-pill: 999px;
+}

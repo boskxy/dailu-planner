@@ -1,0 +1,40 @@
+/* ============================================================
+   KINETIC DUSK — TYPE UTILITY CLASSES
+   Named type roles from the spec, ready to drop on any element.
+   ============================================================ */
+.kd-metric-xl {
+  font-size: var(--fs-metric-xl); font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-tight); line-height: var(--lh-tight);
+  color: var(--text-primary);
+}
+.kd-metric {
+  font-size: var(--fs-metric); font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-tight); line-height: var(--lh-tight);
+  color: var(--text-primary);
+}
+.kd-prompt {
+  font-size: var(--fs-prompt); font-weight: var(--fw-light);
+  color: rgba(242, 241, 235, 0.55); line-height: var(--lh-tight);
+}
+.kd-title {
+  font-size: var(--fs-title); font-weight: var(--fw-semibold);
+  color: var(--text-primary);
+}
+.kd-body {
+  font-size: var(--fs-body); font-weight: var(--fw-regular);
+  color: var(--text-secondary); line-height: var(--lh-normal);
+}
+.kd-caption {
+  font-size: var(--fs-caption); font-weight: var(--fw-medium);
+  color: var(--text-secondary);
+}
+.kd-micro {
+  font-size: var(--fs-micro); font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-wide); text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+/* metric units: baseline-aligned, drop to 17/500 secondary */
+.kd-unit {
+  font-size: var(--fs-title); font-weight: var(--fw-medium);
+  color: var(--text-secondary); letter-spacing: 0;
+}

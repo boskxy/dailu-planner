@@ -1,0 +1,20 @@
+/* ============================================================
+   KINETIC DUSK — EFFECTS, ELEVATION & MOTION TOKENS
+   Glass blur, shadow system, grain, and the single ease curve.
+   ============================================================ */
+:root {
+  /* ---- Glass ---- */
+  --glass-blur: 24px;
+
+  /* ---- Elevation ---- */
+  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.35);
+  --shadow-pop:  0 2px 12px rgba(0, 0, 0, 0.50);
+
+  /* ---- Grain ---- */
+  --grain-opacity: 0.05; /* @kind other */
+
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1); /* @kind other */
+  --dur-fast: 150ms;  /* @kind other */
+  --dur-base: 280ms;  /* @kind other */
+}

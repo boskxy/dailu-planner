@@ -1,0 +1,43 @@
+/* ============================================================
+   KINETIC DUSK — COLOR TOKENS
+   One warm dark base, translucent surfaces, three data accents.
+   Ember leads; amber + lime support and never lead.
+   ============================================================ */
+:root {
+  /* ---- Surfaces ---- */
+  --canvas:          #C8C8C6;                 /* outer frame, light neutral */
+  --bg-base:         #131410;                 /* warm olive-black app bg */
+  --bg-deep:         #0C0D0A;                 /* deepest wells, solid buttons */
+  --surface-1:       rgba(28, 29, 23, 0.72);  /* glass card */
+  --surface-2:       rgba(38, 39, 32, 0.65);  /* nested chip / inner tile */
+  --surface-solid:   #1C1D17;                 /* card fallback, no-blur ctx */
+
+  /* ---- Strokes ---- */
+  --stroke-hairline: rgba(255, 255, 255, 0.08);
+  --stroke-strong:   rgba(255, 255, 255, 0.16);
+
+  /* ---- Text ---- */
+  --text-primary:    #F2F1EB;   /* aged white — never pure #FFF for body */
+  --text-secondary:  #9A9B92;   /* warm gray — body copy, units */
+  --text-tertiary:   #5F6058;   /* axis ticks, micro labels, metadata */
+  --text-inverse:    #131410;   /* text on light / inverted elements */
+
+  /* ---- Data accents ---- */
+  --accent-ember:      #FF5A1F;                  /* PROTAGONIST */
+  --accent-ember-soft: rgba(255, 90, 31, 0.18);  /* dimmed ember segments */
+  --accent-signal:     #F0B62F;                  /* amber — secondary series */
+  --accent-pulse:      #C9D94A;                  /* lime — tertiary / positive */
+  --accent-rest:       rgba(255, 255, 255, 0.10);/* inactive chart segments */
+
+  /* ---- Status (alias onto accents) ---- */
+  --status-good:  #C9D94A;
+  --status-warn:  #F0B62F;
+  --status-alert: #FF5A1F;
+
+  /* ---- Semantic aliases ---- */
+  --surface-card:    var(--surface-1);
+  --surface-chip:    var(--surface-2);
+  --border-default:  var(--stroke-hairline);
+  --border-hover:    var(--stroke-strong);
+  --focus-ring:      var(--accent-ember);
+}
