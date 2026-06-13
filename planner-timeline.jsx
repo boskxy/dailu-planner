@@ -33,7 +33,7 @@ function PlannerTimeline() {
   const {
     curDate, day, saveDay,
     toggleBlock, addBlock, updateBlock, removeBlock,
-    routines, saveRoutines, highlightObj,
+    routines, saveRoutines,
     saveTemplate, applyTemplate, copyYesterday,
   } = usePlanner();
 
@@ -102,7 +102,7 @@ function PlannerTimeline() {
   // Click empty slot → create block
   const handleSlotClick = (slot) => {
     if (occupied[slot]) return;
-    const nb = { id: uid(), title: '', startSlot: slot, span: 1, checked: false, category: 'life', recurringRuleId: null, objectiveId: null };
+    const nb = { id: uid(), title: '', startSlot: slot, span: 1, checked: false, category: 'life', recurringRuleId: null };
     addBlock(nb);
     setEditingId(nb.id);
   };
@@ -260,7 +260,7 @@ function PlannerTimeline() {
         day.blocks.map(block => {
           const cat         = CATEGORIES[block.category] || CATEGORIES.life;
           const isEditing   = editingId   === block.id;
-          const isHighlighted = (highlightObj && block.objectiveId === highlightObj) || pulseBlockId === block.id;
+          const isHighlighted = pulseBlockId === block.id;
           const isPast      = isToday && isSlotPast(block.startSlot + block.span - 1);
           const isCurrent   = isToday && isSlotCurrent(block.startSlot, block.span);
 
@@ -465,7 +465,7 @@ function BlockPopover({ block, onClose, anchorRect }) {
     onClose();
   };
 
-  const objectives = day ? day.objectives : [];
+
 
   return React.createElement(Portal, null,
     React.createElement('div', {
@@ -541,17 +541,7 @@ function BlockPopover({ block, onClose, anchorRect }) {
         ),
       ),
 
-      /* Link to objective */
-      objectives.length > 0 && React.createElement('div', { className: 'imp-pop-row' },
-        React.createElement('span', { className: 'imp-pop-label kd-micro' }, 'LINK TO OBJECTIVE'),
-        React.createElement('div', { className: 'imp-obj-links' },
-          objectives.map(o => React.createElement('button', {
-            key: o.id,
-            className: 'imp-obj-link' + (block.objectiveId === o.id ? ' active' : ''),
-            onClick: () => updateBlock(block.id, { objectiveId: block.objectiveId === o.id ? null : o.id }),
-          }, o.text)),
-        ),
-      ),
+
 
       /* Footer */
       React.createElement('div', { className: 'imp-pop-footer' },

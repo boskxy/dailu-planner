@@ -123,22 +123,17 @@ const SEED_NON_NEGS = [
 function createSeedDay() {
   return {
     blocks: [
-      { id:'b1',  title:'Wake up',              startSlot:1,  span:1, checked:false, category:'life',   recurringRuleId:'r1', objectiveId:null },
-      { id:'b2',  title:'Breakfast & Reading',   startSlot:5,  span:1, checked:false, category:'life',   recurringRuleId:null, objectiveId:null },
-      { id:'b3',  title:'Helena Engagement',     startSlot:6,  span:2, checked:false, category:'client', recurringRuleId:null, objectiveId:'o1' },
-      { id:'b4',  title:'Gym',                   startSlot:8,  span:3, checked:false, category:'life',   recurringRuleId:'r2', objectiveId:'o3' },
-      { id:'b5',  title:'Lunch',                 startSlot:12, span:1, checked:false, category:'life',   recurringRuleId:null, objectiveId:null },
-      { id:'b6',  title:'LinkedIn content',      startSlot:14, span:3, checked:false, category:'agency', recurringRuleId:null, objectiveId:'o2' },
-      { id:'b7',  title:'DMs & Follow-ups',      startSlot:17, span:3, checked:false, category:'client', recurringRuleId:null, objectiveId:null },
-      { id:'b8',  title:'Break',                 startSlot:22, span:1, checked:false, category:'life',   recurringRuleId:null, objectiveId:null },
-      { id:'b9',  title:'Service delivery work', startSlot:23, span:3, checked:false, category:'agency', recurringRuleId:null, objectiveId:null },
-      { id:'b10', title:'Plan tomorrow',         startSlot:26, span:1, checked:false, category:'life',   recurringRuleId:'r3', objectiveId:null },
-      { id:'b11', title:'Dinner',                startSlot:28, span:1, checked:false, category:'life',   recurringRuleId:null, objectiveId:null },
-    ],
-    objectives: [
-      { id:'o1', text:'Close Helena engagement proposal',         checked:false },
-      { id:'o2', text:'Publish LinkedIn article on agency growth', checked:false },
-      { id:'o3', text:'Hit 30 min gym session',                   checked:false },
+      { id:'b1',  title:'Wake up',              startSlot:1,  span:1, checked:false, category:'life',   recurringRuleId:'r1' },
+      { id:'b2',  title:'Breakfast & Reading',   startSlot:5,  span:1, checked:false, category:'life',   recurringRuleId:null },
+      { id:'b3',  title:'Helena Engagement',     startSlot:6,  span:2, checked:false, category:'client', recurringRuleId:null },
+      { id:'b4',  title:'Gym',                   startSlot:8,  span:3, checked:false, category:'life',   recurringRuleId:'r2' },
+      { id:'b5',  title:'Lunch',                 startSlot:12, span:1, checked:false, category:'life',   recurringRuleId:null },
+      { id:'b6',  title:'LinkedIn content',      startSlot:14, span:3, checked:false, category:'agency', recurringRuleId:null },
+      { id:'b7',  title:'DMs & Follow-ups',      startSlot:17, span:3, checked:false, category:'client', recurringRuleId:null },
+      { id:'b8',  title:'Break',                 startSlot:22, span:1, checked:false, category:'life',   recurringRuleId:null },
+      { id:'b9',  title:'Service delivery work', startSlot:23, span:3, checked:false, category:'agency', recurringRuleId:null },
+      { id:'b10', title:'Plan tomorrow',         startSlot:26, span:1, checked:false, category:'life',   recurringRuleId:'r3' },
+      { id:'b11', title:'Dinner',                startSlot:28, span:1, checked:false, category:'life',   recurringRuleId:null },
     ],
     nonNegChecked: {},
     distractions: 0,
@@ -172,14 +167,13 @@ function dedupeBlocks(blocks) {
 function materializeRoutines(dateKey, routines) {
   return dedupeBlocks((routines || []).filter(r => routineApplies(r, dateKey)).map(r => ({
     id: uid(), title: r.title, startSlot: r.startSlot, span: r.span,
-    checked: false, category: r.category, recurringRuleId: r.id, objectiveId: null,
+    checked: false, category: r.category, recurringRuleId: r.id,
   })));
 }
 
 function createEmptyDay(dateKey, routines) {
   return {
     blocks: materializeRoutines(dateKey, routines),
-    objectives: [],
     nonNegChecked: {},
     distractions: 0,
     shutdown: { hours:null, focus:null, output:null, improvements:['','',''], callsBooked:0, callsConducted:0, closed:false },
@@ -197,7 +191,7 @@ function PlannerProvider({ children }) {
   const [ideas,    setIdeas]    = useState(null);
   const [nonNegs,  setNonNegs]  = useState(null);
   const [carry,    setCarry]    = useState(null);
-  const [highlightObj, setHighlightObj] = useState(null);
+
   const initRef = useRef(false);
   const dateRef = useRef(curDate);
 
@@ -313,32 +307,7 @@ function PlannerProvider({ children }) {
     saveDay(prev => ({ ...prev, blocks: prev.blocks.filter(b => b.id !== blockId) }));
   }, [saveDay]);
 
-  // ── Objective helpers ────────────────────────────────
-  const toggleObjective = useCallback((objId) => {
-    saveDay(prev => ({
-      ...prev,
-      objectives: prev.objectives.map(o => o.id === objId ? { ...o, checked: !o.checked } : o),
-    }));
-  }, [saveDay]);
 
-  const updateObjective = useCallback((objId, updates) => {
-    saveDay(prev => ({
-      ...prev,
-      objectives: prev.objectives.map(o => o.id === objId ? { ...o, ...updates } : o),
-    }));
-  }, [saveDay]);
-
-  const addObjective = useCallback((text) => {
-    if (!text.trim()) return;
-    saveDay(prev => {
-      if (prev.objectives.length >= 3) return prev;
-      return { ...prev, objectives: [...prev.objectives, { id: uid(), text: text.trim(), checked: false }] };
-    });
-  }, [saveDay]);
-
-  const removeObjective = useCallback((objId) => {
-    saveDay(prev => ({ ...prev, objectives: prev.objectives.filter(o => o.id !== objId) }));
-  }, [saveDay]);
 
   // ── Distractions ─────────────────────────────────────
   const incrementDistraction = useCallback(() => {
@@ -367,7 +336,7 @@ function PlannerProvider({ children }) {
   const ideaToBlock = useCallback((ideaId, startSlot) => {
     const idea = (ideas || []).find(i => i.id === ideaId);
     if (!idea) return;
-    addBlock({ id: uid(), title: idea.text, startSlot, span: 1, checked: false, category: 'life', recurringRuleId: null, objectiveId: null });
+    addBlock({ id: uid(), title: idea.text, startSlot, span: 1, checked: false, category: 'life', recurringRuleId: null });
     removeIdea(ideaId);
   }, [ideas, addBlock, removeIdea]);
 
@@ -397,7 +366,7 @@ function PlannerProvider({ children }) {
     if (!tmpl) return;
     saveDay(prev => ({
       ...prev,
-      blocks: tmpl.map(t => ({ ...t, id: uid(), checked: false, objectiveId: null })),
+      blocks: tmpl.map(t => ({ ...t, id: uid(), checked: false })),
     }));
   }, [saveDay]);
 
@@ -485,21 +454,18 @@ function PlannerProvider({ children }) {
     nonNegs:  nonNegs  || [], saveNonNegs,
     toggleNonNeg, addNonNeg, removeNonNeg, renameNonNeg,
     carry, acceptCarry, dismissCarry,
-    highlightObj, setHighlightObj,
     toggleBlock, addBlock, updateBlock, removeBlock,
-    toggleObjective, updateObjective, addObjective, removeObjective,
     incrementDistraction, decrementDistraction,
     updateShutdown,
     addIdea, removeIdea, ideaToBlock,
     saveTemplate, applyTemplate, copyYesterday,
     getWeekScores,
   }), [
-    curDate, day, routines, ideas, nonNegs, carry, highlightObj, score,
+    curDate, day, routines, ideas, nonNegs, carry, score,
     setCurDate, saveDay, saveRoutines, saveIdeas, saveNonNegs,
     toggleNonNeg, addNonNeg, removeNonNeg, renameNonNeg,
     acceptCarry, dismissCarry,
     toggleBlock, addBlock, updateBlock, removeBlock,
-    toggleObjective, updateObjective, addObjective, removeObjective,
     incrementDistraction, decrementDistraction, updateShutdown,
     addIdea, removeIdea, ideaToBlock,
     saveTemplate, applyTemplate, copyYesterday, getWeekScores,

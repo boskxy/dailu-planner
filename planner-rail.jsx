@@ -1,4 +1,4 @@
-/* Imperium — Right rail: Pulse, Key Objectives, Non-Negotiables, Idea Inbox, Distractions, Shutdown */
+/* Imperium — Right rail: Pulse, Non-Negotiables, Idea Inbox, Distractions, Shutdown */
 
 const { Card: DSCard, Badge: DSBadge, SegmentBar: DSSegmentBar } = window.KineticDuskDesignSystem_e8907c;
 
@@ -406,52 +406,7 @@ function FocusTimerCard() {
   );
 }
 
-/* ── Key Objectives card ────────────────────────────── */
-function ObjectivesCard() {
-  const { day, toggleObjective, addObjective, removeObjective, updateObjective, setHighlightObj } = usePlanner();
-  const [newText, setNewText] = React.useState('');
-  if (!day) return null;
-  const objs = day.objectives;
 
-  return React.createElement(DSCard, { padding:'var(--sp-4)', style:{ marginBottom:'var(--sp-3)' } },
-    React.createElement('div', { className:'imp-card-head' },
-      React.createElement('span', { className:'imp-card-icon' }, '◎'),
-      React.createElement('span', { className:'kd-title', style:{ fontSize:14 } }, 'Key Objectives'),
-    ),
-    React.createElement('div', { className:'imp-obj-list' },
-      objs.map((o, idx) => React.createElement('div', {
-        key: o.id,
-        className: 'imp-obj-item' + (o.checked ? ' done' : ''),
-        onMouseEnter: () => setHighlightObj(o.id),
-        onMouseLeave: () => setHighlightObj(null),
-      },
-        React.createElement('span', { className:'imp-obj-num kd-micro' }, idx + 1),
-        React.createElement('button', {
-          className: 'imp-obj-check' + (o.checked ? ' done' : ''),
-          onClick: () => toggleObjective(o.id),
-        }, o.checked && React.createElement('span', null, '✓')),
-        React.createElement('input', {
-          className: 'imp-obj-text' + (o.checked ? ' strikethrough' : ''),
-          value: o.text,
-          onChange: (e) => updateObjective(o.id, { text: e.target.value }),
-        }),
-        React.createElement('button', {
-          className: 'imp-obj-del',
-          onClick: () => removeObjective(o.id),
-          'aria-label': 'Remove objective',
-        }, '✕'),
-      )),
-    ),
-    objs.length < 3 && React.createElement('div', { className:'imp-obj-add' },
-      React.createElement('input', {
-        className: 'imp-add-input', value: newText,
-        onChange: (e) => setNewText(e.target.value),
-        onKeyDown: (e) => { if (e.key === 'Enter' && newText.trim()) { addObjective(newText); setNewText(''); } },
-        placeholder: 'Add objective…',
-      }),
-    ),
-  );
-}
 
 /* ── Non-Negotiables card ───────────────────────────── */
 function NonNegotiablesCard() {
@@ -673,7 +628,6 @@ function PlannerRail() {
 
     React.createElement('div', { 'data-rail-section':'pulse' },       React.createElement(PulseCard, null)),
     React.createElement('div', { 'data-rail-section':'focus-timer' }, React.createElement(FocusTimerCard, null)),
-    React.createElement('div', { 'data-rail-section':'objectives' },  React.createElement(ObjectivesCard, null)),
     React.createElement('div', { 'data-rail-section':'nonneg' },      React.createElement(NonNegotiablesCard, null)),
     /* IdeaInboxCard hidden — component + storage intact, restore by uncommenting:
     React.createElement('div', { 'data-rail-section':'ideas' },       React.createElement(IdeaInboxCard, null)), */

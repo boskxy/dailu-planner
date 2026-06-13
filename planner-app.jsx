@@ -9,7 +9,6 @@ function ImperiumApp() {
     if (mobileTab === 'timeline' || !railRef.current) return;
     const sectionMap = {
       pulse:       'pulse',
-      objectives:  'objectives',
       nonneg:      'nonneg',
       more:        'distractions',
     };
@@ -27,7 +26,6 @@ function ImperiumApp() {
   const tabs = [
     { value: 'timeline',   label: 'Schedule' },
     { value: 'pulse',      label: 'Pulse'    },
-    { value: 'objectives', label: 'Goals'    },
     { value: 'nonneg',     label: 'Non-Negs' },
     { value: 'more',       label: 'More'     },
   ];
