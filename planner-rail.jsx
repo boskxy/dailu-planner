@@ -429,18 +429,18 @@ function NonNegotiablesCard() {
         const isDone = !!day.nonNegChecked?.[nn.id];
         return React.createElement('div', { key: nn.id, className:'imp-nn-item' },
           React.createElement('button', {
-            className: 'imp-obj-check' + (isDone ? ' done' : ''),
+            className: 'imp-nn-check' + (isDone ? ' done' : ''),
             onClick: () => toggleNonNeg(nn.id),
             'aria-label': isDone ? 'Uncheck' : 'Check',
           }, isDone && React.createElement('span', null, '✓')),
           React.createElement('input', {
-            className: 'imp-obj-text' + (isDone ? ' strikethrough' : ''),
+            className: 'imp-nn-text' + (isDone ? ' strikethrough' : ''),
             value: nn.title,
             onChange: (e) => renameNonNeg(nn.id, e.target.value),
           }),
           nn.streak > 0 && React.createElement('span', { className:'imp-nn-streak' }, '🔥 ' + nn.streak),
           React.createElement('button', {
-            className: 'imp-obj-del imp-nn-del',
+            className: 'imp-nn-del',
             onClick: () => removeNonNeg(nn.id),
             'aria-label': 'Remove',
           }, '✕'),
@@ -448,7 +448,7 @@ function NonNegotiablesCard() {
       }),
     ),
 
-    nonNegs.length < 8 && React.createElement('div', { className:'imp-obj-add', style:{ marginTop:'var(--sp-2)' } },
+    nonNegs.length < 8 && React.createElement('div', { className:'imp-nn-add', style:{ marginTop:'var(--sp-2)' } },
       React.createElement('input', {
         className: 'imp-add-input', value: newText,
         onChange: (e) => setNewText(e.target.value),
